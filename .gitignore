@@ -5,3 +5,24 @@ __pycache__/
 .pytest_cache/
 .idea/
 .vscode/
+
+# Additional virtual environments
+.venv/
+
+# Python tooling
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Other environment files
+.env.*
+!.env.example
+
+# Local caches and databases
+.cache/
+models_cache/
+*.sqlite
+*.sqlite3
+*.log

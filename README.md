@@ -229,3 +229,53 @@ requirements.txt        # Direct dependencies
 requirements-lock.txt   # Pinned installed environment
 ```
 
+## Running with Docker
+
+The project supports containerized execution using Docker Compose, with two services:
+
+- **API:** FastAPI application with local sentence embeddings and GapGPT integration.
+- **Database:** PostgreSQL with the pgvector extension.
+
+### Prerequisites
+
+- Docker Desktop
+- Docker Compose
+- A valid GapGPT API key
+
+### Setup
+
+1. Clone the repository and navigate to the project directory.
+2. Configure the required environment variables using `.env.example` as a reference.
+3. Build and start the containers:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+4. Initialize the database tables:
+
+   ```bash
+   docker compose exec api python -m app.create_db
+   ```
+
+5. Open the Swagger UI:
+
+   `http://localhost:8000/docs`
+
+### Useful Commands
+
+```bash
+# Check running containers
+docker compose ps
+
+# View application logs
+docker compose logs -f api
+
+# Stop the containers
+docker compose down
+
+# Rebuild and restart
+docker compose up --build -d
+```
+
+**Note:** Docker uses a separate PostgreSQL database stored in a persistent Docker volume. Existing local PostgreSQL data is not automatically transferred into the containerized environment.
